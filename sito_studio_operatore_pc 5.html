@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operator PC - Curs Complet</title>
+  <style>
+    body{margin:0;font-family:Arial;background:#0f172a;color:white}
+    header{text-align:center;padding:20px;background:#020617}
+    nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;background:#1e293b;padding:10px}
+    nav a{color:white;text-decoration:none;font-weight:bold}
+    section{padding:20px;max-width:1000px;margin:auto}
+    .card{background:#1e293b;padding:15px;margin:10px 0;border-radius:10px}
+    button{margin:5px;padding:8px;border:none;border-radius:6px;cursor:pointer}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Operator PC - Curs Complet</h1>
+  <p>Teorie + Hardware + Software + Rețea + Quiz</p>
+</header>
+
+<nav>
+  <a href="#baza">Bază</a>
+  <a href="#hardware">Hardware</a>
+  <a href="#software">Software</a>
+  <a href="#retea">Rețea</a>
+  <a href="#mentenanta">Mentenanță</a>
+  <a href="#quiz">Quiz</a>
+</nav>
+
+<section id="baza">
+  <h2>Bazele calculatorului</h2>
+  <div class="card">
+    <p>Calculatorul este un dispozitiv electronic care procesează informații. El primește date (input), le procesează și oferă rezultate (output).</p>
+    <p>Datele sunt reprezentate în sistem binar (0 și 1). Unitățile de măsură sunt bit, byte, KB, MB, GB și TB.</p>
+    <p>Calculatorul este folosit în educație, muncă, divertisment și comunicare.</p>
+  </div>
+</section>
+
+<section id="hardware">
+  <h2>Hardware (componente complete)</h2>
+  <div class="card">
+    <p><b>CPU (procesor):</b> creierul calculatorului, execută instrucțiuni.</p>
+    <p><b>RAM:</b> memorie temporară pentru rularea programelor.</p>
+    <p><b>SSD:</b> stocare rapidă modernă.</p>
+    <p><b>HDD:</b> stocare mai lentă dar mai ieftină.</p>
+    <p><b>GPU:</b> procesare grafică pentru jocuri și video.</p>
+    <p><b>Placă de bază:</b> conectează toate componentele.</p>
+    <p><b>Sursă (PSU):</b> furnizează energie sistemului.</p>
+    <p><b>Răcire:</b> ventilatoare sau lichid pentru temperatură.</p>
+    <p><b>Carcasă:</b> protejează componentele.</p>
+    <p><b>Periferice:</b> tastatură, mouse, monitor, imprimantă.</p>
+    <p><b>Placă de rețea:</b> conectare la internet (Wi-Fi/Ethernet).</p>
+    <p><b>Placă audio:</b> sunet pentru căști și boxe.</p>
+  </div>
+</section>
+
+<section id="software">
+  <h2>Software</h2>
+  <div class="card">
+    <p><b>Sistem de operare:</b> Windows, Linux sau macOS.</p>
+    <p><b>Aplicații:</b> programe pentru utilizator (Chrome, Word, jocuri).</p>
+    <p><b>Driver:</b> permite funcționarea hardware-ului.</p>
+    <p><b>Antivirus:</b> protejează calculatorul de viruși.</p>
+  </div>
+</section>
+
+<section id="retea">
+  <h2>Rețea și Internet</h2>
+  <div class="card">
+    <p><b>IP:</b> adresă unică a dispozitivului în rețea.</p>
+    <p><b>Router:</b> distribuie internetul către dispozitive.</p>
+    <p><b>DNS:</b> transformă numele site-urilor în IP.</p>
+    <p><b>Wi-Fi:</b> conexiune wireless la internet.</p>
+  </div>
+</section>
+
+<section id="mentenanta">
+  <h2>Mentenanță PC</h2>
+  <div class="card">
+    <p>Curățarea calculatorului previne supraîncălzirea.</p>
+    <p>Actualizările mențin sistemul sigur și rapid.</p>
+    <p>Backup-ul salvează date importante.</p>
+    <p>Antivirusul protejează sistemul de malware.</p>
+  </div>
+</section>
+
+<section id="quiz">
+  <h2>Quiz</h2>
+  <div id="quizBox"></div>
+  <button onclick="next()">Următoarea</button>
+</section>
+
+<script>
+const q=[
+{q:"Ce este CPU?",a:["Procesor","Memorie","Monitor"],c:0},
+{q:"RAM este?",a:["Temporară","Permanentă","Externă"],c:0},
+{q:"SSD este?",a:["Rapid","Lent","Vechi"],c:0},
+{q:"GPU servește la?",a:["Grafică","Sunet","Internet"],c:0},
+{q:"Placa de bază face?",a:["Conectează","Stochează","Răcește"],c:0},
+{q:"IP este?",a:["Adresă","Program","Fișier"],c:0},
+{q:"Routerul face?",a:["Internet","Video","Joc"],c:0},
+{q:"DNS face?",a:["Traducere site","Stocare","Răcire"],c:0},
+{q:"Windows este?",a:["Sistem de operare","Hardware","Virus"],c:0},
+{q:"Driverul este?",a:["Program","Cablu","Joc"],c:0},
+{q:"Antivirus face?",a:["Protecție","Viteză","Sunet"],c:0},
+{q:"Backup înseamnă?",a:["Salvare date","Ștergere","Instalare"],c:0},
+{q:"HDD este?",a:["Stocare","CPU","RAM"],c:0},
+{q:"Wi-Fi este?",a:["Internet wireless","Cablu","Program"],c:0}
+];
+let i=0;
+function show(){
+let d=q[i];
+document.getElementById('quizBox').innerHTML=`<h3>${d.q}</h3>${d.a.map((x,j)=>`<button onclick=\"check(${j})\">${x}</button>`).join('')}`;
+}
+function check(j){alert(j==q[i].c?'Corect':'Greșit');}
+function next(){i=(i+1)%q.length;show();}
+show();
+</script>
+
+</body>
+</html>
